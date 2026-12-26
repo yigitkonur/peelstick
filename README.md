@@ -33,19 +33,22 @@ Any currency, any time zone, prices with or without tax. No account and no e-mai
 
 ## Five tools, and none of them places an order
 
-```
-assistant                     shop                            customer                   counter
-
-list_menu            ──────►  menu, stock, hours
-check_availability   ──────►  area, time, stock
-build_cart           ──────►  priced cart
-request_order_
-  confirmation       ──────►  a link  ─────────────────────►  reads the cart,
-                                                              types name and address,
-                              priced once more, compared  ◄─  presses the button
-                              with what they saw
-                              order is real  ──────────────────────────────────────────►  slip
-get_order_status     ◄──────  accepted, 12:30 pm          ◄─────────────────────────────  accept
+```mermaid
+sequenceDiagram
+    participant A as Assistant
+    participant S as Shop's MCP server
+    actor C as Customer
+    participant K as Counter
+    A->>S: list_menu, check_availability, build_cart
+    S-->>A: a cart with the shop's own prices
+    A->>S: request_order_confirmation
+    S-->>C: a link to a page of their own
+    C->>S: name, address, and the button
+    Note over S: priced once more, and asked again if anything moved
+    S->>K: the slip drops in
+    K->>S: accepted, 12:30 pm
+    A->>S: get_order_status
+    S-->>A: accepted, 12:30 pm
 ```
 
 An assistant that misunderstands should not be able to send forty pizzas to somebody's door. So:
@@ -82,9 +85,11 @@ It is one Worker with SQLite-backed Durable Objects. One deployment can host a s
 The assistant at `/try` has ready conversations that always work. To type to it freely you need a key for a model, behind any endpoint that speaks OpenAI's chat completions. Without one the text field is simply not there.
 
 ```bash
-LLM_KEY=sk-... pnpm dev                                                          # on your machine
-npx cf workers secrets update LLM_KEY --worker peelstick --type secret_text --text sk-...   # online, once
+LLM_KEY=sk-... pnpm dev     # on your machine
+npx cf workers secrets update LLM_KEY --worker peelstick --type secret_text --text sk-...
 ```
+
+The second line is for a deployed one, once.
 
 It uses Claude Haiku at Anthropic. Set `LLM_URL` and `LLM_MODEL` when you start or deploy to use something else.
 
