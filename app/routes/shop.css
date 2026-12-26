@@ -1,0 +1,90 @@
+.shop { width: min(1080px, 100% - 32px); margin-inline: auto; padding-top: 16px; }
+/* On a wide screen the sign must not push the door out of sight. */
+@media (min-width: 1000px) {
+  .shop .sign-name { font-size: min(calc(62cqi / var(--longest)), 9cqi); }
+  .shop .sign-in { min-height: 0; padding-block: 2.2cqi 2cqi; }
+  .shop .sign-line { margin-top: 1cqi; font-size: 24px; }
+}
+.shop-state { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px 14px; margin-top: 14px; font-weight: 600; line-height: 1.35; }
+.to-counter { margin-left: auto; }
+.plate { flex: none; padding: 8px 12px 7px; border-radius: 4px; background: var(--go); color: #fff; font-weight: 900; font-stretch: 115%; line-height: 1; box-shadow: inset 0 0 0 2px var(--go), inset 0 0 0 3px #fff; }
+.plate.closed { background: var(--act); box-shadow: inset 0 0 0 2px var(--act), inset 0 0 0 3px #fff; }
+.plate.busy { background: var(--wait); color: var(--ink); box-shadow: inset 0 0 0 2px var(--wait), inset 0 0 0 3px var(--ink); }
+.shop-demo { margin-top: 14px; font-size: 16px; line-height: 1.4; }
+
+/* The door: pink woodwork, and what you do at it. */
+.connect { margin-top: 18px; background: var(--pink); padding: clamp(24px, 5vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; scroll-margin-top: 0; }
+.connect-in { min-width: 0; }
+.connect h1 { font-size: clamp(38px, 6vw, 68px); }
+.connect .lead { margin-top: 14px; font-size: 18px; line-height: 1.45; max-width: 44ch; }
+.connect h2 { font-size: clamp(27px, 3.4vw, 36px); margin: 32px 0 14px; }
+.connect h2 + .say { margin-bottom: 14px; }
+.connect figure { display: none; margin: 0; }
+@media (min-width: 1000px) {
+  .connect { grid-template-columns: minmax(0, 1fr) 220px; gap: 72px; }
+  .connect figure { display: block; }
+  .connect .taped { filter: drop-shadow(0 2px 1px rgb(67 9 30 / 0.28)); }
+  .connect .peel { background: var(--paper); padding: 18px 22px 30px; transform: rotate(2deg); }
+  .connect .peel p { font: 900 25px/1 var(--headline); text-align: center; margin-bottom: 14px; }
+  .connect figcaption { margin-top: 20px; font-size: 16px; line-height: 1.4; font-weight: 600; }
+}
+
+/* Keys on top, the pane they open underneath, one piece. */
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.keys label { position: relative; }
+.keys input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.keys span { display: grid; place-items: center; min-height: 52px; padding: 6px 4px; border-radius: var(--key) var(--key) 0 0; background: var(--pink-soft); font-weight: 750; font-size: 17px; text-align: center; line-height: 1.15; }
+.keys input:hover + span { text-decoration: underline; text-underline-offset: 3px; }
+.keys input:checked + span { background: var(--paper); box-shadow: inset 0 5px 0 var(--act); text-decoration: none; }
+.keys input:focus-visible + span { outline: 3px solid var(--act); outline-offset: 2px; }
+.pane { display: none; background: var(--paper); padding: clamp(18px, 3vw, 30px); }
+.pick:has([value="claude"]:checked) [data-for="claude"],
+.pick:has([value="chatgpt"]:checked) [data-for="chatgpt"],
+.pick:has([value="other"]:checked) [data-for="other"] { display: grid; gap: 12px; }
+.pane > .btn { min-height: 60px; font-size: 21px; }
+@media (min-width: 700px) { .pane > .btn { justify-self: start; min-width: 280px; } }
+.pane ol { list-style: decimal; padding-left: 22px; display: grid; gap: 6px; }
+.pane li::marker { font-weight: 800; }
+.pane p.muted { font-size: 16px; }
+.by-hand { display: grid; gap: 12px; margin-top: 8px; padding-top: 18px; border-top: 2px dashed var(--rule); }
+.pane > h3:not(:first-child) { margin-top: 14px; }
+.apps { display: flex; flex-wrap: wrap; gap: 10px; }
+.commands { display: grid; gap: 12px; }
+.commands dt { font-weight: 650; font-size: 16px; }
+.commands dd { margin: 4px 0 0; }
+/* The one thing on this page to say out loud. */
+.say .copy { flex-direction: column; border: 0; }
+.say code { padding: 20px 20px 16px; font: 700 clamp(21px, 2.6vw, 27px)/1.3 Archivo, sans-serif; align-self: stretch; text-wrap: balance; }
+.say button { padding: 13px; }
+
+.shop-in { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px 64px; margin-top: 56px; align-items: start; }
+.menu > p { margin-top: 10px; }
+.menu > p + p { margin-top: 4px; }
+.menu h3 { font-size: 24px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); margin-top: 34px; }
+.product { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 4px 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: center; }
+.product.pictureless { grid-template-columns: minmax(0, 1fr) auto; }
+.product img { width: 92px; height: 92px; object-fit: contain; }
+.product h4 { font-size: 19px; line-height: 1.25; font-weight: 750; }
+.product p { font-size: 16px; line-height: 1.4; color: var(--muted); }
+.product .price { font-weight: 800; font-size: 22px; font-stretch: 92%; line-height: 1.2; text-align: right; }
+.product .price small { display: block; font-weight: 500; font-size: 15px; color: var(--muted); }
+.product.gone img { filter: grayscale(1); opacity: 0.55; }
+.product.gone h4, .product.gone .price { text-decoration: line-through; text-decoration-thickness: 2px; }
+.facts { display: grid; gap: 28px; position: sticky; top: 24px; }
+.facts section { display: grid; gap: 8px; }
+.facts dl { display: grid; gap: 2px; }
+.facts dl > div { display: flex; justify-content: space-between; gap: 18px; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; text-align: right; }
+.facts a { font-weight: 600; }
+@media (max-width: 860px) {
+  .shop-in { grid-template-columns: 1fr; }
+  .facts { position: static; }
+  .product { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .product img { width: 76px; height: 76px; }
+}
+@media (max-width: 560px) {
+  /* The door fills the phone from edge to edge. */
+  .connect { margin-inline: -16px; padding: 26px 16px 32px; }
+}
+@media (max-width: 480px) { .shop-state { flex-wrap: wrap; } .shop-state > .plate + span { flex: 1 1 200px; } }

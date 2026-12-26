@@ -1,0 +1,84 @@
+/* The shopfront is the one loud thing on the site. The picture keeps its own shape inside a
+   window that crops it, so the name over the door and the sticker on the glass stay in place. */
+.front { position: relative; overflow: hidden; background: #ee9fae; --tall: clamp(700px, 66.6vw, 1000px); min-height: var(--tall); }
+.front-scene { position: absolute; top: 0; right: 0; aspect-ratio: 3 / 2; width: max(100%, calc(var(--tall) * 1.5)); container-type: inline-size; }
+.front-scene > img { width: 100%; height: 100%; object-fit: cover; }
+.fascia { position: absolute; display: grid; place-items: center; left: 3%; right: 3%; top: 4.7%; height: 9.8%; white-space: nowrap; }
+.fascia span { font: 900 min(6.4cqi, calc(150cqi / var(--letters))) / 1 var(--headline); color: var(--ink); opacity: 0.93; }
+.door-sticker { position: absolute; left: 66.1%; top: 42%; width: 15.6%; transform: rotate(-2deg); transition: transform 200ms; filter: drop-shadow(0 2px 3px rgb(20 0 8 / 0.45)); }
+.door-sticker:hover { transform: rotate(0deg) scale(1.05); }
+.door-sticker img { width: 100%; height: auto; }
+.front-words { position: relative; padding-top: calc(var(--tall) * 0.225); padding-bottom: 60px; }
+.front-words > * { max-width: min(560px, 47%); }
+.front-words h1 { max-width: min(660px, 52%); }
+.front-words > p { margin-top: 18px; font-size: 20px; line-height: 1.45; font-weight: 500; }
+.front-form { margin-top: 26px; display: grid; gap: 13px; }
+.front-form > label { font-weight: 700; }
+.front-form .input { min-height: 56px; font-size: 20px; font-weight: 600; border-color: var(--ink); }
+.front-form .btn { min-height: 56px; font-size: 18px; justify-self: start; padding-inline: 28px; }
+.trades { display: flex; flex-wrap: wrap; gap: 8px; }
+.trades label { position: relative; font-weight: 650; font-size: 16px; }
+.trades input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.trades span { display: block; padding: 8px 13px; border: 1.5px solid var(--ink); border-radius: var(--key); }
+.trades input:hover + span { background: var(--pink-soft); }
+.trades input:checked + span { background: var(--ink); color: #fff; }
+.trades input:focus-visible + span { outline: 3px solid var(--act); outline-offset: 2px; }
+
+.section { padding-top: 104px; }
+.section > h2 { max-width: 19ch; }
+.section > h2 + p, .own h2 + p { margin-top: 14px; font-size: 19px; max-width: 58ch; }
+
+.own { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px 72px; align-items: center; }
+.own-ways { display: grid; gap: 14px; }
+.own-ways .btn { min-height: 58px; font-size: 19px; }
+
+/* One order, three hands. A real sequence, so it is marked by the clock. */
+.story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; align-items: start; }
+.story > li { display: grid; gap: 14px; }
+.story time { font: 900 38px/1 var(--headline); }
+.story .what { min-height: 4.65em; }
+.bubble { padding: 12px 14px; background: var(--paper); border-radius: 14px 14px 14px 3px; max-width: 92%; font-size: 16px; line-height: 1.45; }
+.bubble.me { background: var(--pink); border-radius: 14px 14px 3px 14px; margin-left: auto; }
+.bubble + .bubble { margin-top: 8px; }
+.confirm-cut { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 10px; padding: 16px; font-size: 16px; }
+.confirm-cut .btn { width: 100%; margin-top: 14px; }
+.confirm-cut dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin-top: 10px; font-size: 15.5px; }
+.confirm-cut dt { color: var(--muted); }
+.confirm-cut dd { margin: 0; font-weight: 600; }
+
+.tools { margin-top: 36px; border-top: 3px solid var(--ink); }
+.tools > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; padding: 15px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.tools dt { font-weight: 800; font-size: clamp(18px, 2vw, 23px); overflow-wrap: anywhere; }
+.tools dd { margin: 0; font-size: 18px; }
+.limits { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.limits li { padding-left: 16px; border-left: 5px solid var(--act); }
+
+.prints { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 32px; margin-top: 40px; align-items: end; }
+.prints img { width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgb(67 9 30 / 0.24)); }
+.prints figcaption { margin-top: 16px; font-size: 16px; color: var(--muted); }
+.prints b { color: var(--ink); }
+
+.run > * + * { margin-top: 24px; }
+.run .copy { max-width: 760px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+
+@media (max-width: 900px) {
+  .section { padding-top: 76px; }
+  .own, .story, .limits, .prints { grid-template-columns: 1fr; }
+  .story { gap: 44px; }
+  .story .what { min-height: 0; }
+  .prints { justify-items: center; }
+  .prints figure { width: min(340px, 100%); }
+  .tools > div { grid-template-columns: 1fr; }
+}
+
+/* Too narrow for words beside the door: the words come first, then the door. */
+@media (max-width: 1080px) {
+  .front { min-height: 0; padding-bottom: min(500px, 100vw); }
+  .front-scene { top: auto; bottom: 0; width: min(750px, 150vw); }
+  .front-scene::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #ee9fae; z-index: 1; }
+  .fascia { left: max(3%, calc(100% - 100vw + 4%)); }
+  .fascia span { font-size: min(6.4cqi, calc(min(150cqi, 150vw) / var(--letters))); }
+  .front-words { padding-block: 34px 34px; }
+  .front-words > *, .front-words h1 { max-width: 620px; }
+}

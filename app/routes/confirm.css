@@ -1,0 +1,31 @@
+.confirm { width: min(620px, 100% - 32px); margin-inline: auto; padding: 16px 0 72px; }
+.confirm h1 { font-size: clamp(30px, 6.4vw, 42px); margin: 28px 0 10px; }
+.confirm .sign-in { min-height: 15cqi; padding-block: 3cqi; }
+.confirm .slip { margin: 22px 0 30px; filter: none; }
+.confirm-form { display: grid; gap: 20px; }
+.confirm-form h2 { font-size: 28px; margin-bottom: 6px; }
+.phone { white-space: nowrap; }
+.slip-when { text-align: right; }
+.confirm-foot { margin-top: 26px; font-size: 16px; }
+.track-live { margin-top: 14px; }
+.confirm-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.payment { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.payment label { position: relative; }
+.payment input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.payment span { display: block; text-align: center; font-weight: 650; padding: 12px; border: 1.5px solid #a58792; border-radius: var(--key); background: var(--paper); }
+.payment input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--wait-soft); }
+.payment input:focus-visible + span { outline: 3px solid var(--act); outline-offset: 2px; }
+.confirm-end { display: grid; gap: 14px; justify-items: stretch; }
+.confirm-end .btn { min-height: 60px; font-size: 20px; }
+.confirm-end .link { justify-self: center; }
+.state { display: grid; gap: 4px; padding: 22px; color: #fff; background: var(--ink); margin-top: 20px; }
+.state.go { background: var(--go); }
+.state.act { background: var(--act-deep); }
+.confirm .state h1 { margin: 0; font: 900 clamp(28px, 7vw, 40px)/1.05 var(--headline); }
+.state p { font-size: 18px; }
+.trail { margin: 26px 0; border-left: 3px solid var(--rule); padding-left: 20px; display: grid; gap: 14px; }
+.trail li { position: relative; }
+.trail li::before { content: ""; position: absolute; left: -28px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); }
+.trail time { color: var(--muted); margin-right: 10px; }
+.embedded .sign, .embedded .confirm-foot { display: none; }
+@media (max-width: 460px) { .confirm-form .pair { grid-template-columns: 1fr; } }

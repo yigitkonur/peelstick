@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+.wrangler/
+.react-router/
+.cloudflare/
+.dev.vars
+.env
+*.log
+test-results/
+results/
+tests/tmp*/
+__pycache__/
+screens/

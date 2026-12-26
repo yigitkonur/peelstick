@@ -1,0 +1,3 @@
+# The only package that may run a script when it is installed.
+allowBuilds:
+  workerd: true
